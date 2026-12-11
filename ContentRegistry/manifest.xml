@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>probably.registry</ID>
+  <Name>通用内容注册前置 | Probably Registry</Name>
+  <Author>SilenceLurker</Author>
+  <ModVersion>0.3.1</ModVersion>
+  <Description>供内容包注册物品、素材、液体、成品机配方、顾客和电话联系人。</Description>
+  <GameVersions><Version>1.0.0</Version><Version>1.0.1</Version></GameVersions>
+  <Prerequisites />
+  <Assemblies><Assembly>ProbablyRegistry.dll</Assembly></Assemblies>
+  <Capabilities />
+</Manifest>

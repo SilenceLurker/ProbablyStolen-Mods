@@ -1,0 +1,4 @@
+bin/
+obj/
+packages/
+mcp-config.json

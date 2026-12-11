@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "cover": "registry_preview",
+  "items": [
+    {
+      "id": "sample",
+      "name": "冰敏测试胶囊",
+      "sprite": "manual1",
+      "vanillaAtlas": "Items/items_misc",
+      "value": 1,
+      "soluble": true,
+      "compositionUl": { "probably.registry.example.tracer": 100 },
+      "activeIngredient": "probably.registry.example.tracer"
+    },
+    {
+      "id": "supply_case",
+      "name": "测试试剂箱",
+      "sprite": "manual1",
+      "vanillaAtlas": "Items/items_misc",
+      "value": 12
+    }
+  ],
+  "portraits": [
+    {
+      "originalPrefix": "scav",
+      "variants": [
+        { "texture": "test_blue", "weight": 2 },
+        { "texture": "test_orange", "weight": 1 }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "supplier",
+      "name": "测试试剂商",
+      "faction": "FACTION_BLACK_MARKET",
+      "portrait": "test_blue",
+      "openingLine": "预约的货带来了，看看吧。",
+      "affinityPerPurchase": 1,
+      "phone": {
+        "number": 83210,
+        "cooldownDays": 1,
+        "greeting": "想订哪批货？我明天可以送到。"
+      },
+      "stockTiers": [
+        { "id": "basic", "name": "基础货单", "items": [{ "item": "sample", "quantity": 2 }] },
+        {
+          "id": "advanced",
+          "name": "进阶货单",
+          "requires": { "minReputation": 5, "minSpent": 2, "minAffinity": 1 },
+          "items": [{ "item": "supply_case" }]
+        }
+      ],
+      "discounts": [
+        { "percent": 10, "requires": { "minSpent": 2 } }
+      ]
+    }
+  ],
+  "liquids": [
+    {
+      "id": "tracer",
+      "name": "蓝色示踪液",
+      "color": "46a0d0",
+      "colorWeight": 4
+    }
+  ],
+  "finisherRecipes": [
+    {
+      "outputItem": "sample",
+      "name": "冰敏测试胶囊",
+      "activeIngredient": "probably.registry.example.tracer",
+      "batchVolumeUl": 100,
+      "requireDry": true
+    }
+  ]
+}

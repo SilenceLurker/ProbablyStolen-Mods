@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "liquids": [
+    { "id": "spent_salt", "name": "溶解的冷却盐", "color": "9abcd3" },
+    { "id": "gelled_starch", "name": "糊化淀粉", "color": "d5cbac" },
+    { "id": "flocculant", "name": "特制絮凝剂 · 毒性 5", "color": "9170b1", "lethality": 5 },
+    {
+      "id": "bound_floc",
+      "name": "载污有毒絮体",
+      "color": "52416c",
+      "lethality": 1,
+      "particleSize": 200,
+      "filterRemovalUlPerStep": 2000
+    },
+    {
+      "id": "excess_floc",
+      "name": "过量有毒絮体",
+      "color": "7e6290",
+      "lethality": 5,
+      "particleSize": 200,
+      "filterRemovalUlPerStep": 2000
+    }
+  ],
+  "finisherRecipes": [
+    {
+      "outputItem": "cooling_salt",
+      "name": "吸热冷却盐",
+      "activeIngredient": "probably.better_chemistry.spent_salt",
+      "batchVolumeUl": 8000,
+      "requireDry": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "equipment_supplier",
+      "name": "化学设备供应商",
+      "faction": "FACTION_LOWER_LEVEL",
+      "openingLine": "你订的设备到了。冰格要放进冰箱的冷冻区，水浴池从外槽投冰。",
+      "phone": {
+        "number": 84126,
+        "startsUnlocked": false,
+        "greeting": "这里能订化学设备、耗材和《化学工艺手册》。累计消费达到 150 后，可以订阳离子吸附过滤器。选好后明天送到店。"
+      },
+      "stockTiers": [
+        {
+          "id": "ice_and_salt",
+          "name": "冰格与吸热冷却盐",
+          "items": [
+            { "item": "ice_tray_small" },
+            { "item": "ice_tray_medium" },
+            { "item": "ice_tray_large" },
+            { "item": "cooling_salt", "quantity": 3 }
+          ]
+        },
+        { "id": "water_bath", "name": "水浴设备", "items": [{ "item": "water_bath" }] },
+        { "id": "thermoelectric_plate", "name": "半导体制冷片", "items": [{ "item": "thermoelectric_plate" }] },
+        {
+          "id": "cation_resin_beads",
+          "name": "一阶 · 阳离子树脂珠 ×3",
+          "items": [{ "item": "cation_resin_bead", "quantity": 3 }]
+        },
+        {
+          "id": "cation_filter",
+          "name": "二阶 · 阳离子吸附过滤器",
+          "requires": { "minSpent": 150 },
+          "items": [{ "item": "cation_filter" }]
+        },
+        { "id": "fractionator", "name": "高温分馏器", "items": [{ "item": "fractionator" }] },
+        { "id": "chemistry_handbook", "name": "化学工艺手册", "items": [{ "item": "chemistry_handbook" }] }
+      ],
+      "discounts": [{ "percent": 10, "requires": { "minSpent": 300 } }]
+    }
+  ]
+}

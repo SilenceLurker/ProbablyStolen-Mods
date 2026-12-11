@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>RegistryExample</AssemblyName>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(MSBuildProjectDirectory)/../../..</GameRoot>
+    <GameManaged>$(GameRoot)/Probably Stolen_Data/Managed</GameManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../ProbablyRegistry.csproj"><Private>false</Private></ProjectReference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManaged)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <PackAsset Include="Textures/**/*;preview.png" />
+  </ItemGroup>
+  <Target Name="CopyExamplePack" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)/manifest.xml;$(MSBuildProjectDirectory)/content.json"
+          DestinationFolder="$(MSBuildProjectDirectory)/../../packages/RegistryExample" />
+    <Copy SourceFiles="@(PackAsset)"
+          DestinationFiles="@(PackAsset->'$(MSBuildProjectDirectory)/../../packages/RegistryExample/%(Identity)')" />
+  </Target>
+</Project>
